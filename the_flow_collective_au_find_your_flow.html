@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Flow Collective AU — Find Your Flow</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base typography & smooth rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #1C1B19;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Warm monochrome portrait filter matching the #FAF7F2 canvas */
+    .portrait-warm-bw {
+      filter: grayscale(100%) sepia(12%) contrast(104%) brightness(98%);
+    }
+
+    /* Smooth accordion animation */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Minimal scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D6CFC4; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8AFA1; }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#1C1B19] antialiased selection:bg-[#E8E2D9] selection:text-[#1C1B19]">
+
+  <!-- =========================================================
+       STICKY SINGLE HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E8E2D9]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="group shrink-0">
+        <p class="font-display text-sm sm:text-base font-bold tracking-[0.08em] uppercase text-[#1C1B19] leading-tight">
+          The Flow Collective AU
+        </p>
+        <p class="text-[11px] tracking-[0.04em] text-[#5C5852] mt-0.5">
+          ABN 63 906 408 597
+        </p>
+      </a>
+
+      <!-- Minimal Navigation & Live Cart Trigger -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-4 sm:gap-7 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#5C5852]">
+        <a href="#shop" class="hidden sm:inline hover:text-[#1C1B19] transition-colors">Shop</a>
+        <a href="#story" class="hidden sm:inline hover:text-[#1C1B19] transition-colors">Our Story</a>
+        <a href="#faq" class="hidden sm:inline hover:text-[#1C1B19] transition-colors">FAQ</a>
+        <button
+          type="button"
+          onclick="openCart()"
+          class="inline-flex items-center gap-1.5 text-[#1C1B19] hover:opacity-75 transition-opacity py-2 px-3 rounded-full border border-[#E8E2D9] bg-white/70"
+          aria-label="Open shopping cart"
+        >
+          <span>Cart (<span id="header-cart-count">0</span>)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="pt-8 sm:pt-10 pb-12">
+      <!-- Rounded Pure Black Container Retaining Original Aspect Ratio -->
+      <div
+        id="hero-dropzone"
+        class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-black aspect-[16/10] sm:aspect-[16/9] shadow-sm group"
+      >
+        <img
+          id="hero-img"
+          src="Gemini_Generated_Image_c7102b7ef0c9dba6.jpeg"
+          alt="Warm-toned black and white portrait representing calm breathing and clarity"
+          class="object-contain w-full h-full mx-auto transition-transform duration-700 group-hover:scale-[1.015]"
+          loading="eager"
+          onerror="this.onerror=null;this.src='b53bdf32-5f2e-4765-a452-3b8348e74d38.jpeg';"
+        />
+
+        <!-- Drag-and-drop visual overlay -->
+        <div
+          id="drop-overlay"
+          class="pointer-events-none absolute inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center opacity-0 transition-opacity duration-200"
+        >
+          <div class="border-2 border-dashed border-[#FAF7F2]/75 rounded-2xl px-8 py-6 text-center text-[#FAF7F2]">
+            <p class="text-sm sm:text-base font-semibold tracking-wide">Drop your photo here</p>
+            <p class="text-xs text-[#FAF7F2]/75 mt-1">Warm B&amp;W editorial filter will be applied automatically</p>
+          </div>
+        </div>
+
+        <!-- Unobtrusive Upload Your Photo Control -->
+        <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-2">
+        </div>
+      </div>
+
+      <!-- Centered Headline, Subtitle & Full-Width Dark Charcoal Pill CTA -->
+      <div class="text-center pt-10 sm:pt-12 pb-6">
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.04em] uppercase text-[#1C1B19] mb-4">
+          Find Your Flow.
+        </h1>
+        <p class="text-base sm:text-lg text-[#5C5852] max-w-xl mx-auto leading-relaxed mb-8">
+          Everyday essentials for better breathing and better living.
+        </p>
+        <a
+          href="#shop"
+          class="block w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] py-4 sm:py-5 transition-colors shadow-sm"
+        >
+          Shop the Collection
+        </a>
+      </div>
+
+      <!-- Minimal 3-Item Strip -->
+      <div class="border-b border-[#E8E2D9] py-7 text-center">
+        <p class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#5C5852] leading-relaxed">
+          Natural Nasal Strips
+          <span class="mx-2 text-[#B8AFA1]">•</span>
+          Gentle Mouth Tapes
+          <span class="mx-2 text-[#B8AFA1]">•</span>
+          Drug-Free Airflow Support
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SHOP SECTION (#shop)
+    ========================================================== -->
+    <section id="shop" class="py-14 sm:py-20 scroll-mt-20">
+      <div class="text-center mb-12">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#5C5852] font-semibold mb-2">The Collection</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1C1B19]">
+          Two Quiet Essentials
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Product 1: Nasal Strips -->
+        <article class="rounded-2xl bg-white border border-[#E8E2D9] p-6 sm:p-8 flex flex-col justify-between group">
+          <div>
+            <div class="rounded-xl overflow-hidden bg-[#F2ECE3] aspect-[4/3] mb-6 relative">
+              <img
+                src="IMG_4061.png"
+                alt="Nasal Strips 30-pack for clear nasal airflow"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE3/1C1B19?text=Nasal+Strips';"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-[#FAF7F2]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C5852]">
+                30-Pack
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h3 class="font-display text-xl font-bold text-[#1C1B19]">Nasal Strips</h3>
+              <span class="text-base font-semibold text-[#1C1B19]">$29 AUD</span>
+            </div>
+            <p class="text-sm text-[#5C5852] leading-relaxed mb-6">
+              Supports clear nasal airflow for sleep, focus, and daily movement. Crafted with flexible, drug-free bands and skin-friendly adhesive.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="addToCart('Nasal Strips (30-Pack)', 29)"
+            class="w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.12em] py-3.5 transition-colors"
+          >
+            Add to Bag
+          </button>
+        </article>
+
+        <!-- Product 2: Gentle Mouth Tape -->
+        <article class="rounded-2xl bg-white border border-[#E8E2D9] p-6 sm:p-8 flex flex-col justify-between group">
+          <div>
+            <div class="rounded-xl overflow-hidden bg-[#F2ECE3] aspect-[4/3] mb-6 relative">
+              <img
+                src="https://images.unsplash.com/photo-1540518614846-7ede433c4571?auto=format&fit=crop&w=900&q=85"
+                alt="Gentle Mouth Tape 30-pack for natural overnight nasal breathing"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE3/1C1B19?text=Gentle+Mouth+Tape';"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-[#FAF7F2]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C5852]">
+                30-Pack
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h3 class="font-display text-xl font-bold text-[#1C1B19]">Gentle Mouth Tape</h3>
+              <span class="text-base font-semibold text-[#1C1B19]">$24 AUD</span>
+            </div>
+            <p class="text-sm text-[#5C5852] leading-relaxed mb-6">
+              Breathable, skin-friendly adhesive designed to encourage natural nasal breathing overnight with gentle, residue-free removal.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="addToCart('Gentle Mouth Tape (30-Pack)', 24)"
+            class="w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.12em] py-3.5 transition-colors"
+          >
+            Add to Bag
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OUR STORY SECTION (#story)
+    ========================================================== -->
+    <section id="story" class="py-16 sm:py-20 border-t border-[#E8E2D9] scroll-mt-20">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#5C5852] font-semibold mb-3">Our Story</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1C1B19] mb-6">
+          Simple habits for better breathing &amp; good living.
+        </h2>
+        <p class="text-sm sm:text-base text-[#5C5852] leading-relaxed mb-6">
+          Founded in Australia, <strong class="text-[#1C1B19] font-semibold">The Flow Collective AU</strong> was created to cut through the noise of overly complicated wellness products. We believe feeling rested, clear-headed, and energised starts with the smallest daily habit of all: how you breathe.
+        </p>
+        <p class="text-sm sm:text-base text-[#5C5852] leading-relaxed">
+          Our nasal strips and gentle mouth tapes offer clean, drug-free support without harsh chemicals, bold claims, or clutter. Just thoughtful essentials made for vitality, calm evenings, and effortless mornings.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ & SAFETY SECTION (#faq)
+    ========================================================== -->
+    <section id="faq" class="py-16 sm:py-20 border-t border-[#E8E2D9] scroll-mt-20">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#5C5852] font-semibold mb-2">FAQ &amp; Safety</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1C1B19]">
+            Questions &amp; Care
+          </h2>
+        </div>
+
+        <div class="divide-y divide-[#E8E2D9] border-y border-[#E8E2D9]">
+          <!-- FAQ 1 -->
+          <div class="faq-item" data-open="true">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full py-5 flex items-center justify-between gap-4 text-left"
+              aria-expanded="true"
+            >
+              <span class="font-display text-sm sm:text-base font-semibold text-[#1C1B19]">
+                How do I apply and remove the Nasal Strips and Mouth Tape?
+              </span>
+              <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-[#E8E2D9] flex items-center justify-center text-[#1C1B19] text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 text-sm text-[#5C5852] leading-relaxed">
+                  Always wash and dry your skin thoroughly before applying so no oils or moisturisers sit underneath the adhesive. Place a Nasal Strip smoothly across the bridge of your nose, or rest a strip of Gentle Mouth Tape lightly over closed lips. In the morning, peel away slowly—using warm water if needed for extra comfort.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item" data-open="false">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full py-5 flex items-center justify-between gap-4 text-left"
+              aria-expanded="false"
+            >
+              <span class="font-display text-sm sm:text-base font-semibold text-[#1C1B19]">
+                Are these safe for sensitive skin?
+              </span>
+              <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-[#E8E2D9] flex items-center justify-center text-[#1C1B19] text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 text-sm text-[#5C5852] leading-relaxed">
+                  Both our Nasal Strips and Gentle Mouth Tape use hypoallergenic, latex-free, breathable adhesives designed to be gentle on skin. If you have particularly sensitive skin, we recommend testing a single strip on the inside of your wrist for a short period first, and discontinuing use if any redness or irritation occurs.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item" data-open="false">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              class="w-full py-5 flex items-center justify-between gap-4 text-left"
+              aria-expanded="false"
+            >
+              <span class="font-display text-sm sm:text-base font-semibold text-[#1C1B19]">
+                How does shipping work within Australia?
+              </span>
+              <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-[#E8E2D9] flex items-center justify-center text-[#1C1B19] text-lg leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 text-sm text-[#5C5852] leading-relaxed">
+                  All orders are dispatched locally from Australia within 1–2 business days via Australia Post with full tracking. Standard delivery typically takes 2–5 business days for metro areas across Sydney, Melbourne, Brisbane, Adelaide, and Perth, and slightly longer for regional locations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROMINENT SLEEP APNEA DISCLAIMER BAND
+    ========================================================== -->
+    <section class="py-10 sm:py-12">
+      <div class="rounded-2xl bg-[#F0EAE0] border border-[#E3DBD0] p-6 sm:p-8 text-center max-w-4xl mx-auto">
+        <p class="text-xs sm:text-sm text-[#3F3C37] leading-relaxed">
+          <strong class="font-semibold text-[#1C1B19] uppercase tracking-[0.06em]">Important Notice:</strong>
+          Our products assist natural nasal breathing and airflow. They do not cure, treat, or diagnose sleep apnea. Consult a medical professional for chronic sleep or breathing conditions.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MINIMAL FOOTER
+    ========================================================== -->
+    <footer class="border-t border-[#E8E2D9] py-10 mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5C5852]">
+      <p class="tracking-wide text-center sm:text-left">
+        The Flow Collective AU • ABN 63 906 408 597
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#faq" class="hover:text-[#1C1B19] transition-colors">Privacy Policy</a>
+        <a href="#faq" class="hover:text-[#1C1B19] transition-colors">Shipping Policy</a>
+        <a href="#faq" class="hover:text-[#1C1B19] transition-colors">Refund Policy</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OUT MINI-CART DRAWER
+  ========================================================== -->
+  <div
+    id="cart-backdrop"
+    onclick="closeCart()"
+    class="fixed inset-0 z-50 bg-[#1C1B19]/45 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Cart"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#FAF7F2] text-[#1C1B19] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-[#E8E2D9]"
+  >
+    <div class="px-6 py-5 border-b border-[#E8E2D9] flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-lg font-bold">Your Bag</h2>
+        <p class="text-[11px] text-[#5C5852]">The Flow Collective AU • ABN 63 906 408 597</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeCart()"
+        class="p-2 rounded-full hover:bg-[#E8E2D9]/60 text-[#1C1B19] transition-colors"
+        aria-label="Close cart"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+      <div class="text-center py-16 text-[#5C5852]">
+        <p class="text-sm font-medium">Your bag is currently empty.</p>
+        <p class="text-xs mt-1 opacity-75">Add Nasal Strips or Gentle Mouth Tape to get started.</p>
+      </div>
+    </div>
+
+    <div class="px-6 py-6 border-t border-[#E8E2D9] bg-white/70">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm font-medium text-[#5C5852]">Subtotal</span>
+        <span id="cart-subtotal" class="font-display text-lg font-bold text-[#1C1B19]">$0.00 AUD</span>
+      </div>
+      <button
+        type="button"
+        onclick="handleCheckout()"
+        class="w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.14em] py-4 transition-colors"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#1C1B19] text-[#FAF7F2] text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap"
+  ></div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================== -->
+  <script>
+    /* ---------------------------------------------------------
+       FAQ Accordion
+    ---------------------------------------------------------- */
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    }
+
+    /* ---------------------------------------------------------
+       Slide-Out Mini-Cart State & Controls
+    ---------------------------------------------------------- */
+    const cart = [];
+
+    function addToCart(title, price) {
+      const existing = cart.find((item) => item.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`Added ${title} to your bag`);
+      openCart();
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('header-cart-count').textContent = totalCount;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)} AUD`;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 text-[#5C5852]">
+            <p class="text-sm font-medium">Your bag is currently empty.</p>
+            <p class="text-xs mt-1 opacity-75">Add Nasal Strips or Gentle Mouth Tape to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="flex items-center justify-between gap-4 p-4 rounded-2xl border border-[#E8E2D9] bg-white">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[#1C1B19] truncate">${item.title}</p>
+              <p class="text-xs text-[#5C5852]">$${item.price.toFixed(2)} AUD</p>
+              <button
+                type="button"
+                onclick="removeItem(${idx})"
+                class="text-[11px] text-[#9A4B3D] hover:underline font-medium mt-1"
+              >
+                Remove
+              </button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="updateQty(${idx}, -1)"
+                class="w-7 h-7 rounded-full border border-[#E8E2D9] hover:bg-[#FAF7F2] text-sm font-semibold"
+                aria-label="Decrease quantity"
+              >−</button>
+              <span class="w-5 text-center text-sm font-semibold">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateQty(${idx}, 1)"
+                class="w-7 h-7 rounded-full border border-[#E8E2D9] hover:bg-[#FAF7F2] text-sm font-semibold"
+                aria-label="Increase quantity"
+              >+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) {
+        showToast('Your bag is empty — add an item first.');
+        return;
+      }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      showToast(`Order confirmed (Demo) — $${subtotal.toFixed(2)} AUD. Thank you!`);
+      cart.length = 0;
+      renderCart();
+      setTimeout(closeCart, 600);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    /* ---------------------------------------------------------
+       Hero Image Upload, Drag-and-Drop & localStorage Persistence
+    ---------------------------------------------------------- */
+    const HERO_STORAGE_KEY = 'tfc_flow_hero_image';
+    const DEFAULT_HERO_SRC = 'Gemini_Generated_Image_c7102b7ef0c9dba6.jpeg';
+
+    function applyHeroImage(dataUrl) {
+      const img = document.getElementById('hero-img');
+      const resetBtn = document.getElementById('hero-reset-btn');
+      if (img && dataUrl) {
+        img.src = dataUrl;
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      }
+    }
+
+    function resetHeroImage() {
+      const img = document.getElementById('hero-img');
+      const resetBtn = document.getElementById('hero-reset-btn');
+      const input = document.getElementById('hero-file-input');
+      try {
+        localStorage.removeItem(HERO_STORAGE_KEY);
+      } catch (e) {
+        console.warn('Could not clear localStorage:', e);
+      }
+      if (img) img.src = DEFAULT_HERO_SRC;
+      if (resetBtn) resetBtn.classList.add('hidden');
+      if (input) input.value = '';
+      showToast('Hero photo reset to default');
+    }
+
+    function handleHeroFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const dataUrl = event.target.result;
+        applyHeroImage(dataUrl);
+        try {
+          localStorage.setItem(HERO_STORAGE_KEY, dataUrl);
+          showToast('Your photo is now featured (saved locally)');
+        } catch (err) {
+          console.warn('Storage quota reached:', err);
+          showToast('Your photo is now featured');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    (function initHeroUpload() {
+      try {
+        const saved = localStorage.getItem(HERO_STORAGE_KEY);
+        if (saved) applyHeroImage(saved);
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+
+      const fileInput = document.getElementById('hero-file-input');
+      const dropzone = document.getElementById('hero-dropzone');
+      const overlay = document.getElementById('drop-overlay');
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleHeroFile(e.target.files[0]);
+          }
+        });
+      }
+
+      if (dropzone && overlay) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            overlay.classList.remove('opacity-0');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            overlay.classList.add('opacity-0');
+          });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files[0]) {
+            handleHeroFile(files[0]);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
