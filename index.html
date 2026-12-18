@@ -164,11 +164,11 @@
       <div class="text-center mb-12">
         <p class="text-[11px] uppercase tracking-[0.2em] text-[#5C5852] font-semibold mb-2">The Collection</p>
         <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#1C1B19]">
-          Two Quiet Essentials
+          Three Quiet Essentials
         </h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-6 sm:gap-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         <!-- Product 1: Nasal Strips -->
         <article class="rounded-2xl bg-white border border-[#E8E2D9] p-6 sm:p-8 flex flex-col justify-between group">
           <div>
@@ -225,6 +225,37 @@
           <button
             type="button"
             onclick="addToCart('Gentle Mouth Tape (30-Pack)', 24)"
+            class="w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.12em] py-3.5 transition-colors"
+          >
+            Add to Bag
+          </button>
+        </article>
+
+        <!-- Product 3: Combo -->
+        <article class="rounded-2xl bg-white border border-[#E8E2D9] p-6 sm:p-8 flex flex-col justify-between group sm:col-span-2 lg:col-span-1">
+          <div>
+            <div class="rounded-xl overflow-hidden bg-[#F2ECE3] aspect-[4/3] mb-6 relative">
+              <img
+                src="IMG_4063.png"
+                alt="Combo pack with nasal strips and gentle mouth tape"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE3/1C1B19?text=Combo';"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-[#FAF7F2]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C5852]">
+                60-Pack
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h3 class="font-display text-xl font-bold text-[#1C1B19]">Combo</h3>
+              <span class="text-base font-semibold text-[#1C1B19]">$49 AUD</span>
+            </div>
+            <p class="text-sm text-[#5C5852] leading-relaxed mb-6">
+              One complete breathing set with 30 nasal strips and 30 gentle mouth tapes for day and overnight support.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="addToCart('Combo (60-Pack)', 49)"
             class="w-full rounded-full bg-[#1C1B19] hover:bg-[#33312E] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.12em] py-3.5 transition-colors"
           >
             Add to Bag
